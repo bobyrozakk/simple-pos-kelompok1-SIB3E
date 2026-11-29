@@ -25,7 +25,7 @@ class ApiClientDemo extends Command
         try {
             $login = Http::acceptJson()->post("{$baseUrl}/api/v1/login", [
                 'email' => 'kasir@pos.test',
-                'password' => 'password',
+                'password' => 'salah',
             ]);
 
             $token = $login->json('token');
