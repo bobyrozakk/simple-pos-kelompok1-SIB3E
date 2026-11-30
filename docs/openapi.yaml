@@ -196,3 +196,23 @@ components:
     bearerAuth:
       type: http
       scheme: bearer
+
+# ---------------------------------------------------------------------------
+# Catatan pengujian (Postman vs curl)
+#
+# Ketiga endpoint pada dokumen ini (login, daftar produk, dan pembuatan
+# transaksi) diuji melalui Postman Collection Runner berbasis CLI (Newman)
+# memakai koleksi docs/postman/simple-pos.postman_collection.json; ketiganya
+# berhasil (200, 200, dan 201) dengan tujuh assertion lulus. Dibandingkan
+# curl, Postman terasa lebih terstruktur untuk alur berantai karena token dari
+# respons login dapat disimpan sebagai collection variable dan langsung
+# dipakai request berikutnya, header serta body JSON dikelola terpisah
+# sehingga tidak perlu mengutip atau meng-escape tanda kutip, dan seluruh
+# request tersimpan sebagai koleksi yang mudah dijalankan ulang atau
+# dibagikan. Sebaliknya, curl lebih ringan dan transparan untuk pengecekan
+# cepat maupun skrip CI karena cukup satu perintah terminal tanpa impor
+# koleksi, tetapi untuk alur tiga endpoint ini curl menuntut penyalinan token
+# manual (atau pipa ke jq), perintahnya menjadi panjang, dan kesalahan quoting
+# JSON lebih mudah terjadi; jadi Postman unggul untuk eksplorasi manual dan
+# kolaborasi, sedangkan curl unggul untuk otomatisasi ringkas.
+# ---------------------------------------------------------------------------
