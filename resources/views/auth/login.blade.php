@@ -9,7 +9,7 @@
 <body class="min-h-screen flex items-center justify-center bg-slate-100 px-4">
     <div class="w-full max-w-sm bg-white rounded-md shadow p-6">
         <h1 class="text-lg font-semibold mb-4">Masuk ke Simple POS</h1>
-        
+
         <form method="POST" action="{{ route('login') }}" class="space-y-4">
             @csrf
             <div>

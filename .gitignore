@@ -1,8 +1,9 @@
 *.log
 .DS_Store
 .env
-.env.backup
-.env.production
+.env.*
+!.env.example
+.envrc
 .phpactor.json
 .phpunit.result.cache
 /.fleet
@@ -18,6 +19,11 @@
 /public/storage
 /storage/*.key
 /storage/pail
+/storage/logs/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/vite.config.js.timestamp-*.mjs
 /vendor
 Homestead.json
 Homestead.yaml
